@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWARAJYA — Mental Mastery System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --void:#060402;
+  --stone:#0C0906;
+  --earth:#131009;
+  --surface:#1B1510;
+  --surface-up:#251D14;
+  --surface-hi:#302518;
+  --kesari:#CF5508;
+  --kesari-glow:#F06B18;
+  --gold:#AD8510;
+  --gold-bright:#D4A828;
+  --gold-shine:#ECC44A;
+  --maroon:#5A1010;
+  --text:#ECD8B4;
+  --text-soft:#BF9558;
+  --text-muted:#7A6040;
+  --text-dim:#332A1A;
+  --border:rgba(173,133,16,0.2);
+  --border-hot:rgba(207,85,8,0.3);
+  --r:4px;
+}
+
+html,body{height:100%;background:var(--void);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;font-size:16px}
+
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%,rgba(207,85,8,0.09) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 35% at 90% 90%,rgba(173,133,16,0.05) 0%,transparent 50%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 64px,rgba(173,133,16,0.028) 64px,rgba(173,133,16,0.028) 65px),
+    repeating-linear-gradient(90deg,transparent,transparent 64px,rgba(173,133,16,0.028) 64px,rgba(173,133,16,0.028) 65px);
+}
+
+.wrapper{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 72px}
+
+/* ─── HEADER ─── */
+header{text-align:center;padding:36px 20px 20px}
+
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:14px}
+.orn-line{flex:1;max-width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent)}
+.orn-center{color:var(--gold-bright);font-size:14px;letter-spacing:10px}
+
+.deva{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--text-muted);letter-spacing:7px;font-style:italic;margin-bottom:4px}
+
+.main-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(34px,7.5vw,70px);
+  font-weight:700;letter-spacing:14px;line-height:1;
+  background:linear-gradient(135deg,#ECC44A 0%,#CF5508 40%,#D4A828 70%,#F0C050 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:title-glow 5s ease-in-out infinite;
+  margin-bottom:8px;filter:drop-shadow(0 0 30px rgba(207,85,8,0.25));
+}
+@keyframes title-glow{0%,100%{filter:drop-shadow(0 0 30px rgba(207,85,8,0.2))}50%{filter:drop-shadow(0 0 60px rgba(207,85,8,0.45))}}
+
+.tagline{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--text-muted);text-transform:uppercase;margin-bottom:22px}
+
+.quote-strip{
+  background:linear-gradient(135deg,var(--surface),var(--surface-up));
+  border:1px solid var(--border);border-left:3px solid var(--kesari);
+  padding:12px 20px;max-width:700px;margin:0 auto;
+}
+#qt{display:block;font-style:italic;font-size:14px;color:var(--text-soft);line-height:1.7;letter-spacing:.4px}
+#qa{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2.5px;color:var(--text-muted);margin-top:5px}
+
+/* ─── NAV ─── */
+nav{
+  display:flex;gap:3px;margin:28px 0 0;
+  background:var(--stone);border:1px solid var(--border);
+  padding:4px;border-radius:var(--r);overflow-x:auto;
+}
+.nt{
+  flex:1;min-width:110px;background:transparent;border:none;color:var(--text-muted);
+  padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:3px;border-radius:2px;transition:all .22s;font-family:inherit;
+}
+.nt:hover{background:var(--surface);color:var(--text-soft)}
+.nt.on{
+  background:linear-gradient(135deg,var(--surface-up),var(--surface-hi));
+  color:var(--text);box-shadow:inset 0 1px 0 rgba(212,168,40,.3),inset 0 -1px 0 rgba(0,0,0,.4);
+}
+.ti{font-size:16px}
+.tn{font-family:'Cinzel',serif;font-size:8.5px;font-weight:600;letter-spacing:1.5px}
+.nt.on .tn{color:var(--gold-bright)}
+.ts{font-size:9px;font-style:italic;opacity:.65}
+
+/* ─── TABS ─── */
+.tc{display:none;animation:fadein .3s ease;padding-top:26px}
+.tc.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SHARED ─── */
+.sh{margin-bottom:22px}
+.st{font-family:'Cinzel',serif;font-size:20px;font-weight:600;color:var(--text);letter-spacing:3px;margin-bottom:3px}
+.ss{font-style:italic;color:var(--text-muted);font-size:13px;letter-spacing:.8px}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:18px 0}
+
+.card{background:linear-gradient(135deg,var(--surface),var(--stone));border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.ct{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:2.5px;color:var(--kesari);margin-bottom:12px;text-transform:uppercase}
+
+label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase}
+input[type=text],textarea,select{
+  width:100%;background:var(--earth);border:1px solid var(--border);border-radius:2px;
+  color:var(--text);font-family:'Cormorant Garamond',serif;font-size:15px;
+  padding:9px 12px;outline:none;transition:border-color .2s;resize:vertical;
+}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--kesari)}
+select option{background:var(--stone)}
+textarea{min-height:80px;line-height:1.6}
+
+.btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2.5px;padding:11px 26px;cursor:pointer;border:none;border-radius:var(--r);text-transform:uppercase;transition:all .2s}
+.btn-p{background:linear-gradient(135deg,var(--kesari),#9E3D06);color:var(--text);box-shadow:0 4px 16px rgba(207,85,8,.3)}
+.btn-p:hover{background:linear-gradient(135deg,var(--kesari-glow),var(--kesari));box-shadow:0 6px 24px rgba(207,85,8,.5);transform:translateY(-1px)}
+.btn-s{background:var(--surface-up);color:var(--text-soft);border:1px solid var(--border)}
+.btn-s:hover{background:var(--surface-hi);border-color:var(--gold-bright);color:var(--gold-bright)}
+.btn-g{background:linear-gradient(135deg,var(--gold),#856400);color:var(--void);font-weight:600}
+.btn-g:hover{background:linear-gradient(135deg,var(--gold-bright),var(--gold));transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,168,40,.35)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.stats-g{grid-template-columns:1fr 1fr!important}.pg{grid-template-columns:1fr!important}}
+
+/* ─── SANKALPA ─── */
+.dom-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.db{
+  background:var(--earth);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--text-muted);font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:1.5px;
+  padding:12px 8px;cursor:pointer;text-align:center;transition:all .2s;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.db .di{font-size:22px}
+.db:hover{background:var(--surface-up);border-color:var(--border-hot);color:var(--text)}
+.db.sel{background:linear-gradient(135deg,var(--surface-up),var(--surface-hi));border-color:var(--gold-bright);color:var(--gold-bright);box-shadow:0 0 14px rgba(212,168,40,.15)}
+
+.tl{list-style:none}
+.ti-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-soft)}
+.ti-item:last-child{border-bottom:none}
+.tn2{font-family:'Cinzel',serif;font-size:10px;color:var(--kesari);letter-spacing:1px;min-width:22px}
+
+/* ─── KILLA TIMER ─── */
+.tc-c{display:flex;flex-direction:column;align-items:center;padding:16px 0}
+.tsw{position:relative;width:220px;height:220px;margin-bottom:22px}
+.tsvg{width:220px;height:220px;transform:rotate(-90deg)}
+.tbg{fill:none;stroke:var(--surface-up);stroke-width:8}
+.tpg{fill:none;stroke:url(#tg);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tdisp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ttime{font-family:'Cinzel',serif;font-size:40px;font-weight:700;color:var(--text);letter-spacing:4px;line-height:1}
+.tlbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3.5px;color:var(--text-muted);margin-top:5px}
+.tmodes{display:flex;gap:8px;margin-bottom:18px}
+.tmbtn{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);color:var(--text-muted);font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;padding:8px 14px;cursor:pointer;transition:all .2s;line-height:1.4;text-align:center}
+.tmbtn.on{background:var(--surface-up);border-color:var(--gold-bright);color:var(--gold-bright)}
+.tctrl{display:flex;gap:12px;margin-bottom:26px}
+.tstat{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--kesari);text-align:center;height:18px;margin-top:-14px;margin-bottom:8px}
+.running .ttime{color:var(--gold-bright);animation:pgold 2s ease-in-out infinite}
+@keyframes pgold{0%,100%{opacity:1}50%{opacity:.65}}
+
+.slog-e{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-soft)}
+.slog-t{font-family:'Cinzel',serif;font-size:9px;color:var(--text-muted);letter-spacing:1px;min-width:52px}
+.slog-d{font-family:'Cinzel',serif;font-size:9px;color:var(--kesari);letter-spacing:1px;min-width:52px}
+
+/* ─── NOTES ─── */
+.vault{max-height:340px;overflow-y:auto;padding-right:4px}
+.nc{background:var(--earth);border:1px solid var(--border);border-left:3px solid var(--gold-bright);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;animation:fadein .3s ease}
+.nc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ntop{font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;color:var(--gold-shine)}
+.ndom{font-size:10px;color:var(--kesari);font-family:'Cinzel',serif;letter-spacing:1px}
+.nbody{font-size:13.5px;color:var(--text-soft);line-height:1.65;white-space:pre-wrap}
+.nq{font-size:12px;color:var(--text-muted);font-style:italic;margin-top:6px;border-top:1px solid var(--border);padding-top:6px}
+
+.empty{text-align:center;padding:30px;color:var(--text-dim);font-style:italic;font-size:14px;border:1px dashed var(--text-dim);border-radius:var(--r);line-height:1.7}
+
+/* ─── VIVEK ─── */
+.rp{margin-bottom:20px}
+.pl{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.pn{font-family:'Cinzel',serif;font-size:22px;color:var(--kesari);font-weight:700;line-height:1}
+.ptitle{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:2px;color:var(--gold-bright)}
+.psub{font-style:italic;font-size:13px;color:var(--text-muted);margin-left:36px;margin-bottom:8px}
+
+/* ─── RAJYA ─── */
+.stats-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.sb{background:var(--surface);border:1px solid var(--border);padding:16px;text-align:center;border-radius:var(--r)}
+.snum{font-family:'Cinzel',serif;font-size:30px;font-weight:700;color:var(--gold-bright);display:block;line-height:1;margin-bottom:4px}
+.slbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--gold);padding:16px;border-radius:var(--r)}
+.pname{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold-bright);margin-bottom:3px}
+.pdeva{font-size:13px;color:var(--text-muted);font-style:italic;margin-bottom:7px}
+.pdesc{font-size:13.5px;color:var(--text-soft);line-height:1.55}
+
+.kd-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kd{background:var(--earth);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center;transition:all .2s}
+.kd-icon{font-size:24px;display:block;margin-bottom:5px}
+.kd-name{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;color:var(--text-soft);display:block;margin-bottom:3px}
+.kd-count{font-family:'Cinzel',serif;font-size:20px;color:var(--text-dim);font-weight:700}
+.kd.lit{border-color:var(--gold);box-shadow:0 0 12px rgba(173,133,16,.12)}
+.kd.lit .kd-name{color:var(--gold-bright)}
+.kd.lit .kd-count{color:var(--kesari)}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--stone)}
+::-webkit-scrollbar-thumb{background:var(--surface-hi);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- HEADER -->
+<header>
+  <div class="orn">
+    <div class="orn-line"></div>
+    <div class="orn-center">✦ ⚔ ✦</div>
+    <div class="orn-line"></div>
+  </div>
+  <div class="deva">स्वराज्य</div>
+  <h1 class="main-title">SWARAJYA</h1>
+  <p class="tagline">The Mental Kingdom of the Warrior-Scholar</p>
+  <div class="quote-strip">
+    <span id="qt">&ldquo;Loading the wisdom of Maharaj...&rdquo;</span>
+    <span id="qa">— Chhatrapati Shivaji Maharaj</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nt on" data-tab="sankalpa" onclick="go('sankalpa')">
+    <span class="ti">🏹</span><span class="tn">SANKALPA</span><span class="ts">Intention</span>
+  </button>
+  <button class="nt" data-tab="killa" onclick="go('killa')">
+    <span class="ti">🏰</span><span class="tn">KILLA</span><span class="ts">Focus Fort</span>
+  </button>
+  <button class="nt" data-tab="sabha" onclick="go('sabha')">
+    <span class="ti">📜</span><span class="tn">RAJYA SABHA</span><span class="ts">Study Notes</span>
+  </button>
+  <button class="nt" data-tab="vivek" onclick="go('vivek')">
+    <span class="ti">🪔</span><span class="tn">VIVEK</span><span class="ts">Reflection</span>
+  </button>
+  <button class="nt" data-tab="rajya" onclick="go('rajya')">
+    <span class="ti">⚔️</span><span class="tn">RAJYA</span><span class="ts">My Kingdom</span>
+  </button>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════ SANKALPA ══════════════════════════ -->
+<section id="sankalpa" class="tc on">
+  <div class="sh">
+    <div class="st">SANKALPA</div>
+    <div class="ss">Set your intention before the battle of knowledge begins</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Choose Your Kshetra (Domain)</div>
+    <div class="dom-g" id="dom-g">
+      <button class="db" data-d="Finance" onclick="selDom(this)"><span class="di">🏦</span>Finance</button>
+      <button class="db" data-d="Business" onclick="selDom(this)"><span class="di">📈</span>Business</button>
+      <button class="db" data-d="Strategy" onclick="selDom(this)"><span class="di">♟️</span>Strategy</button>
+      <button class="db" data-d="History" onclick="selDom(this)"><span class="di">🏛️</span>History</button>
+      <button class="db" data-d="Writing" onclick="selDom(this)"><span class="di">✍️</span>Writing</button>
+      <button class="db" data-d="Other" onclick="selDom(this)"><span class="di">🌐</span>Other</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Today's Sankalpa (Intention)</div>
+    <label for="sk-text">What will you master in this session?</label>
+    <input type="text" id="sk-text" placeholder="e.g. Understand how RBI controls inflation through repo rate..." />
+    <div style="margin-top:14px">
+      <label>Session Targets (up to 3 specific goals)</label>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="tgt-in" placeholder="Add a specific target..." style="flex:1" onkeydown="if(event.key==='Enter')addTgt()" />
+        <button class="btn btn-s" onclick="addTgt()" style="white-space:nowrap">+ Add</button>
+      </div>
+      <ul class="tl" id="tgt-list"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Maharaj's Principle for Today</div>
+    <div id="pod" style="font-style:italic;color:var(--text-soft);font-size:15px;line-height:1.75;letter-spacing:.3px"></div>
+  </div>
+
+  <div style="text-align:center;margin-top:6px">
+    <button class="btn btn-p" style="font-size:11px;letter-spacing:3px;padding:14px 36px" onclick="begin()">
+      ⚔&nbsp; BEGIN SWARAJYA &nbsp;⚔
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════ KILLA ══════════════════════════ -->
+<section id="killa" class="tc">
+  <div class="sh">
+    <div class="st">KILLA SADHANA</div>
+    <div class="ss">Build your fort of knowledge — one deep session at a time</div>
+  </div>
+
+  <div class="card">
+    <div class="ct" style="text-align:center">▸ Choose Your Session Mode</div>
+    <div class="tmodes" style="justify-content:center">
+      <button class="tmbtn on" id="m15" onclick="setMode(15,'PARIKRAMA')">15 MIN<br><small style="font-size:8px;opacity:.65">PARIKRAMA</small></button>
+      <button class="tmbtn" id="m25" onclick="setMode(25,'YUDDHA')">25 MIN<br><small style="font-size:8px;opacity:.65">YUDDHA</small></button>
+      <button class="tmbtn" id="m50" onclick="setMode(50,'MAHARUDRA')">50 MIN<br><small style="font-size:8px;opacity:.65">MAHARUDRA</small></button>
+    </div>
+    <div class="tc-c">
+      <div class="tsw" id="tsw">
+        <svg class="tsvg" viewBox="0 0 220 220">
+          <defs>
+            <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F06B18"/>
+              <stop offset="100%" stop-color="#D4A828"/>
+            </linearGradient>
+          </defs>
+          <circle class="tbg" cx="110" cy="110" r="95"/>
+          <circle class="tpg" id="tc" cx="110" cy="110" r="95"/>
+        </svg>
+        <div class="tdisp">
+          <div class="ttime" id="tdisp">15:00</div>
+          <div class="tlbl" id="tmod">PARIKRAMA</div>
+        </div>
+      </div>
+      <div class="tstat" id="tstat"></div>
+      <div class="tctrl">
+        <button class="btn btn-p" id="tbtn" onclick="toggleTimer()">▶ START</button>
+        <button class="btn btn-s" onclick="resetTimer()">↺ RESET</button>
+      </div>
+      <div style="width:100%;max-width:420px">
+        <label>Session Name (What are you studying?)</label>
+        <input type="text" id="sname" placeholder="e.g. RBI Monetary Policy & Repo Rate..." />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Quick Capture — Thoughts During Session</div>
+    <textarea id="qcap" placeholder="Capture quick thoughts, key terms, questions as they arise during focus..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Completed Sessions Today</div>
+    <div id="slog"><div class="empty">No sessions completed yet.<br>Begin your first Killa Sadhana above.</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RAJYA SABHA ══════════════════════════ -->
+<section id="sabha" class="tc">
+  <div class="sh">
+    <div class="st">RAJYA SABHA</div>
+    <div class="ss">Capture, organize, and build your knowledge vault</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ New Study Note</div>
+    <div class="row2">
+      <div>
+        <label>Topic / Concept</label>
+        <input type="text" id="ntop" placeholder="e.g. Fiscal Deficit" />
+      </div>
+      <div>
+        <label>Domain</label>
+        <select id="ndom">
+          <option>Finance</option><option>Business</option><option>Strategy</option>
+          <option>History</option><option>Writing</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label>Source (Book / Article / Video / Podcast)</label>
+      <input type="text" id="nsrc" placeholder="Where did you learn this?" />
+    </div>
+    <div style="margin-top:12px">
+      <label>Key Learnings — in your own words</label>
+      <textarea id="nlearn" placeholder="Write what you understood. If you can't explain it simply, you don't know it yet..."></textarea>
+    </div>
+    <div style="margin-top:12px">
+      <label>Questions / What's Still Unclear?</label>
+      <textarea id="nq" placeholder="What needs further exploration?" style="min-height:60px"></textarea>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn btn-g" onclick="saveNote()">📜 &nbsp;SEAL IN VAULT</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Knowledge Vault &nbsp;<span style="color:var(--text-muted);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px">(<span id="vcnt">0</span> entries sealed)</span></div>
+    <div class="vault" id="vault">
+      <div class="empty">Your vault is empty.<br>Study, understand, then seal your notes above.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ VIVEK ══════════════════════════ -->
+<section id="vivek" class="tc">
+  <div class="sh">
+    <div class="st">VIVEK DARPAN</div>
+    <div class="ss">The mirror of wisdom — reflect on what you have conquered</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Post-Session Reflection — Five Questions of Shivaji</div>
+
+    <div class="rp">
+      <div class="pl"><div class="pn">I</div><div class="ptitle">VIJAY &mdash; Victory</div></div>
+      <div class="psub">What did I truly conquer and understand in this session?</div>
+      <textarea id="r1" placeholder="I now understand that..."></textarea>
+    </div>
+    <div class="div"></div>
+
+    <div class="rp">
+      <div class="pl"><div class="pn">II</div><div class="ptitle">DURG &mdash; The Weak Fort</div></div>
+      <div class="psub">Where was my concentration or understanding still weak?</div>
+      <textarea id="r2" placeholder="My mind's fort was weak at..."></textarea>
+    </div>
+    <div class="div"></div>
+
+    <div class="rp">
+      <div class="pl"><div class="pn">III</div><div class="ptitle">GANIMI KAVA &mdash; New Strategy</div></div>
+      <div class="psub">What smarter approach will I use to study this next time?</div>
+      <textarea id="r3" placeholder="Next time, I will approach this by..."></textarea>
+    </div>
+    <div class="div"></div>
+
+    <div class="rp">
+      <div class="pl"><div class="pn">IV</div><div class="ptitle">SETU &mdash; The Bridge</div></div>
+      <div class="psub">How does today's learning connect to my bigger Swarajya (goal)?</div>
+      <textarea id="r4" placeholder="This connects to my bigger goal of..."></textarea>
+    </div>
+    <div class="div"></div>
+
+    <div class="rp">
+      <div class="pl"><div class="pn">V</div><div class="ptitle">GURU &mdash; The Teaching</div></div>
+      <div class="psub">If I had to teach this in 3 sentences — what would I say?</div>
+      <textarea id="r5" placeholder="The core of what I learned is..."></textarea>
+    </div>
+
+    <div style="margin-top:20px;text-align:center">
+      <button class="btn btn-p" onclick="saveRef()">🪔 &nbsp;SEAL THIS REFLECTION</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">▸ Past Reflections &nbsp;<span style="color:var(--text-muted);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px">(<span id="rcnt">0</span> sealed)</span></div>
+    <div id="prefs">
+      <div class="empty">No reflections yet.<br>Complete a session, then seal your wisdom above.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RAJYA ══════════════════════════ -->
+<section id="rajya" class="tc">
+  <div class="sh">
+    <div class="st">RAJYA</div>
+    <div class="ss">Survey your growing kingdom of knowledge</div>
+  </div>
+
+  <div class="stats-g">
+    <div class="sb">
+      <span class="snum" id="st-s">0</span>
+      <span class="slbl">Sessions</span>
+    </div>
+    <div class="sb">
+      <span class="snum" id="st-n">0</span>
+      <span class="slbl">Notes Sealed</span>
+    </div>
+    <div class="sb">
+      <span class="snum" id="st-r">0</span>
+      <span class="slbl">Reflections</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <div style="margin-bottom:28px">
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--text-muted);margin-bottom:14px;text-transform:uppercase">▸ Your Knowledge Forts</div>
+    <div class="kd-g" id="kd-g"></div>
+  </div>
+
+  <div class="div"></div>
+
+  <div style="margin-bottom:18px">
+    <div class="st" style="font-size:15px;margin-bottom:3px">SHIVAJI'S 6 LAWS OF MASTERY</div>
+    <div class="ss">The mental framework of a warrior-scholar, applied to learning</div>
+  </div>
+
+  <div class="pg">
+    <div class="pcard">
+      <div class="pname">DRISHTI</div>
+      <div class="pdeva">दृष्टी — Vision</div>
+      <div class="pdesc">Always know why you are studying. A warrior without a destination is just wandering in the forest.</div>
+    </div>
+    <div class="pcard">
+      <div class="pname">GANIMI KAVA</div>
+      <div class="pdeva">गनिमी कावा — Guerrilla</div>
+      <div class="pdesc">Study smart, not just hard. Attack the weak points in your knowledge first. Quality over quantity.</div>
+    </div>
+    <div class="pcard">
+      <div class="pname">EKAGRATA</div>
+      <div class="pdeva">एकाग्रता — Focus</div>
+      <div class="pdesc">Deep focus over scattered effort. One fort built strong is worth more than ten forts built weak.</div>
+    </div>
+    <div class="pcard">
+      <div class="pname">VIVEK</div>
+      <div class="pdeva">विवेक — Discernment</div>
+      <div class="pdesc">Always reflect after learning. Shivaji reviewed every battle to sharpen the strategy for the next one.</div>
+    </div>
+    <div class="pcard">
+      <div class="pname">SWARAJYA</div>
+      <div class="pdeva">स्वराज्य — Self-Rule</div>
+      <div class="pdesc">Own your knowledge. Never depend on others to think for you. Build your independent kingdom of mind.</div>
+    </div>
+    <div class="pcard">
+      <div class="pname">PARAKRAMA</div>
+      <div class="pdeva">पराक्रम — Valor</div>
+      <div class="pdesc">Approach difficult subjects with boldness. The harder the concept, the greater the fort you build.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────
+const S = {
+  domain: null,
+  targets: [],
+  sessions: [],
+  notes: [],
+  reflections: [],
+  running: false,
+  interval: null,
+  remaining: 900,
+  total: 900,
+  mode: 'PARIKRAMA',
+  qIdx: 0,
+};
+
+const QUOTES = [
+  {t:"Swarajya is my birthright. I shall have it, and I shall build it with my own hands, my own mind.",a:"Chhatrapati Shivaji Maharaj"},
+  {t:"Do not look at the size of the enemy. Look at the strength of your purpose.",a:"Chhatrapati Shivaji Maharaj"},
+  {t:"A wise man studies the terrain before the battle. Knowledge of the field is half the victory.",a:"Chhatrapati Shivaji Maharaj"},
+  {t:"Never underestimate your enemy — but first, never underestimate your own capacity to rise.",a:"Chhatrapati Shivaji Maharaj"},
+  {t:"A true king does not rule by force alone. He earns the loyalty of his people through wisdom and justice.",a:"Chhatrapati Shivaji Maharaj"},
+  {t:"One who builds forts in his mind cannot be conquered by anyone.",a:"Inspired by Shivaji's philosophy"},
+  {t:"Every subject you master is a new fort. Every question you ask is a new garrison.",a:"SWARAJYA System"},
+];
+
+const PRINCIPLES = [
+  "Drishti (Vision): Before you open any book or article, ask — why does this matter to my Swarajya? Intent before action.",
+  "Ganimi Kava (Strategic Attack): You don't need to know everything. Find the 20% of any subject that gives 80% of understanding — then attack.",
+  "Ekagrata (Total Focus): Deep work compounds like interest. One hour of complete focus beats three hours of scattered reading.",
+  "Vivek (Discernment): After every session, try to teach what you learned in 3 sentences. If you can't, you haven't truly conquered it.",
+  "Parakrama (Boldness): The harder the concept feels, the greater the reward of mastering it. Lean into difficulty — that is where real forts are built.",
+  "Rakshan (Guard Your Time): Your focus hours are your forts. Protect them. No distraction enters a Killa without permission.",
+];
+
+// ─── INIT ────────────────────────────────────────────────────
+function init(){
+  setQ(); setInterval(setQ, 35000);
+  document.getElementById('pod').textContent = PRINCIPLES[Math.floor(Math.random()*PRINCIPLES.length)];
+  renderKD();
+  setCircle(1);
+}
+
+function setQ(){
+  const q = QUOTES[S.qIdx % QUOTES.length];
+  document.getElementById('qt').textContent = '\u201c' + q.t + '\u201d';
+  document.getElementById('qa').textContent = '\u2014 ' + q.a;
+  S.qIdx++;
+}
+
+// ─── TAB SWITCH ──────────────────────────────────────────────
+function go(id){
+  document.querySelectorAll('.tc').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(x=>x.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelector('[data-tab="'+id+'"]').classList.add('on');
+  if(id==='rajya') updateStats();
+}
+
+// ─── SANKALPA ────────────────────────────────────────────────
+function selDom(btn){
+  document.querySelectorAll('.db').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  S.domain = btn.dataset.d;
+  const nd = document.getElementById('ndom');
+  for(let o of nd.options){ if(o.value===S.domain){o.selected=true;break;} }
+}
+
+function addTgt(){
+  const inp = document.getElementById('tgt-in');
+  const v = inp.value.trim();
+  if(!v || S.targets.length>=3) return;
+  S.targets.push(v); inp.value=''; renderTgts();
+}
+
+function renderTgts(){
+  const ul = document.getElementById('tgt-list');
+  if(!S.targets.length){ul.innerHTML='';return;}
+  ul.innerHTML = S.targets.map((t,i)=>`
+    <li class="ti-item">
+      <span class="tn2">0${i+1}</span>
+      <span style="flex:1">${esc(t)}</span>
+      <button onclick="rmTgt(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;line-height:1">&times;</button>
+    </li>`).join('');
+}
+
+function rmTgt(i){ S.targets.splice(i,1); renderTgts(); }
+
+function begin(){
+  if(!S.domain){alert('Choose your Kshetra (domain) first, Maharaj!'); return;}
+  const sk = document.getElementById('sk-text').value.trim();
+  if(sk) document.getElementById('sname').value = sk;
+  go('killa');
+}
+
+// ─── TIMER ───────────────────────────────────────────────────
+const CIRC = 2 * Math.PI * 95; // r=95 → ≈597
+
+function setMode(min, lbl){
+  if(S.running) return;
+  S.total = min*60; S.remaining = min*60; S.mode = lbl;
+  ['m15','m25','m50'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById('m'+min).classList.add('on');
+  document.getElementById('tmod').textContent = lbl;
+  updDisp(); setCircle(1);
+}
+
+function toggleTimer(){ S.running ? pauseT() : startT(); }
+
+function startT(){
+  S.running = true;
+  document.getElementById('tbtn').textContent = '⏸ PAUSE';
+  document.getElementById('tstat').textContent = '● SESSION IN PROGRESS';
+  document.getElementById('tsw').classList.add('running');
+  S.interval = setInterval(()=>{
+    S.remaining--;
+    updDisp();
+    setCircle(S.remaining / S.total);
+    if(S.remaining <= 0) completeT();
+  },1000);
+}
+
+function pauseT(){
+  S.running = false;
+  clearInterval(S.interval);
+  document.getElementById('tbtn').textContent = '▶ RESUME';
+  document.getElementById('tstat').textContent = '○ PAUSED';
+  document.getElementById('tsw').classList.remove('running');
+}
+
+function resetTimer(){
+  S.running = false;
+  clearInterval(S.interval);
+  S.remaining = S.total;
+  document.getElementById('tbtn').textContent = '▶ START';
+  document.getElementById('tstat').textContent = '';
+  document.getElementById('tsw').classList.remove('running');
+  updDisp(); setCircle(1);
+}
+
+function completeT(){
+  S.running = false;
+  clearInterval(S.interval);
+  document.getElementById('tsw').classList.remove('running');
+  document.getElementById('tbtn').textContent = '▶ START';
+  document.getElementById('tstat').textContent = '✦ FORT BUILT — SESSION COMPLETE';
+  const name = document.getElementById('sname').value || 'Study Session';
+  const cap  = document.getElementById('qcap').value;
+  S.sessions.push({
+    name, domain: S.domain||'General',
+    mode: S.mode, mins: S.total/60,
+    time: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    cap
+  });
+  S.remaining = S.total;
+  updDisp(); setCircle(1);
+  renderSlog();
+  document.getElementById('r1').placeholder = `What did I conquer in "${name}"?`;
+}
+
+function updDisp(){
+  const m = String(Math.floor(S.remaining/60)).padStart(2,'0');
+  const s = String(S.remaining%60).padStart(2,'0');
+  document.getElementById('tdisp').textContent = m+':'+s;
+}
+
+function setCircle(p){
+  const el = document.getElementById('tc');
+  el.style.strokeDasharray = CIRC;
+  el.style.strokeDashoffset = CIRC*(1-Math.max(0,Math.min(1,p)));
+}
+
+function renderSlog(){
+  const log = document.getElementById('slog');
+  if(!S.sessions.length){log.innerHTML='<div class="empty">No sessions completed yet.<br>Begin your first Killa Sadhana above.</div>';return;}
+  log.innerHTML = [...S.sessions].reverse().map(s=>`
+    <div class="slog-e">
+      <span class="slog-t">${s.time}</span>
+      <span class="slog-d">${s.mins}m ${s.mode}</span>
+      <span style="flex:1;font-size:13px;color:var(--text-soft)">${esc(s.name)}</span>
+      <span style="font-family:'Cinzel',serif;font-size:9px;color:var(--text-muted)">${esc(s.domain)}</span>
+    </div>`).join('');
+}
+
+// ─── NOTES ───────────────────────────────────────────────────
+function saveNote(){
+  const top = document.getElementById('ntop').value.trim();
+  const dom = document.getElementById('ndom').value;
+  const src = document.getElementById('nsrc').value.trim();
+  const lrn = document.getElementById('nlearn').value.trim();
+  const qn  = document.getElementById('nq').value.trim();
+  if(!top||!lrn){alert('Fill in the topic and key learnings before sealing.');return;}
+  S.notes.push({top,dom,src,lrn,qn,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  ['ntop','nsrc','nlearn','nq'].forEach(id=>document.getElementById(id).value='');
+  renderVault(); updateStats();
+}
+
+function renderVault(){
+  document.getElementById('vcnt').textContent = S.notes.length;
+  const v = document.getElementById('vault');
+  if(!S.notes.length){v.innerHTML='<div class="empty">Your vault is empty.<br>Study, understand, then seal your notes above.</div>';return;}
+  v.innerHTML = [...S.notes].reverse().map(n=>`
+    <div class="nc">
+      <div class="nc-h"><span class="ntop">${esc(n.top)}</span><span class="ndom">${esc(n.dom)}</span></div>
+      ${n.src?`<div style="font-size:11px;color:var(--text-muted);font-style:italic;margin-bottom:6px">Source: ${esc(n.src)}</div>`:''}
+      <div class="nbody">${esc(n.lrn)}</div>
+      ${n.qn?`<div class="nq">❓ ${esc(n.qn)}</div>`:''}
+    </div>`).join('');
+}
+
+// ─── REFLECTION ──────────────────────────────────────────────
+function saveRef(){
+  const vals = ['r1','r2','r3','r4','r5'].map(id=>document.getElementById(id).value.trim());
+  if(!vals[0]&&!vals[4]){alert('Fill in at least the Victory (I) and Teaching (V) reflections before sealing.');return;}
+  S.reflections.push({v:vals, time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  ['r1','r2','r3','r4','r5'].forEach(id=>document.getElementById(id).value='');
+  renderRefs(); updateStats();
+}
+
+function renderRefs(){
+  document.getElementById('rcnt').textContent = S.reflections.length;
+  const c = document.getElementById('prefs');
+  if(!S.reflections.length){c.innerHTML='<div class="empty">No reflections yet.<br>Complete a session, then seal your wisdom above.</div>';return;}
+  const labels = ['VIJAY','DURG','GANIMI KAVA','SETU','GURU'];
+  c.innerHTML = [...S.reflections].reverse().map((r,i)=>`
+    <div class="nc" style="border-left-color:var(--kesari)">
+      <div class="nc-h">
+        <span class="ntop">Reflection ${S.reflections.length-i}</span>
+        <span class="ndom">${r.time}</span>
+      </div>
+      ${r.v.filter(Boolean).map((txt,j)=>`
+        <div style="margin-bottom:8px">
+          <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;color:var(--gold-bright);margin-bottom:3px">${labels[j]||''}</div>
+          <div class="nbody" style="font-size:13px">${esc(txt)}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ─── STATS & KINGDOM ─────────────────────────────────────────
+function updateStats(){
+  document.getElementById('st-s').textContent = S.sessions.length;
+  document.getElementById('st-n').textContent = S.notes.length;
+  document.getElementById('st-r').textContent = S.reflections.length;
+  renderKD();
+}
+
+function renderKD(){
+  const DOMAINS = [
+    {n:'Finance',i:'🏦'},{n:'Business',i:'📈'},{n:'Strategy',i:'♟️'},
+    {n:'History',i:'🏛️'},{n:'Writing',i:'✍️'},{n:'Other',i:'🌐'},
+  ];
+  const g = document.getElementById('kd-g');
+  g.innerHTML = DOMAINS.map(d=>{
+    const nc = S.notes.filter(x=>x.dom===d.n).length;
+    const sc = S.sessions.filter(x=>x.domain===d.n).length;
+    const lit = nc>0||sc>0;
+    return `<div class="kd${lit?' lit':''}">
+      <span class="kd-icon">${d.i}</span>
+      <span class="kd-name">${d.n}</span>
+      <span class="kd-count">${nc+sc}</span>
+      <span style="font-family:'Cinzel',serif;font-size:8px;color:var(--text-dim);letter-spacing:1px">${nc}N · ${sc}S</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── UTIL ────────────────────────────────────────────────────
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─── BOOT ────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
